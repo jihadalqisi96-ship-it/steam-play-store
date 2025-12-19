@@ -1,0 +1,145 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>متجر ألعاب ستيم</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #f1f1f1;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #1f1f1f;
+      padding: 20px;
+      text-align: center;
+    }
+    header img {
+      width: 100px;
+    }
+    .container {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h1, h2 {
+      color: #00ffff;
+    }
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .game-card {
+      background-color: #1f1f1f;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+    }
+    .game-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .button {
+      background-color: #00ffff;
+      color: #000;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      margin-top: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    form {
+      margin-top: 40px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://via.placeholder.com/100" alt="شعار المتجر" />
+    <h1>متجر ألعاب ستيم</h1>
+  </header>
+
+  <div class="container">
+    <h2>الألعاب المميزة</h2>
+    <div class="games">
+      <div class="game-card">
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/1551360/header.jpg" alt="Forza Horizon 5" />
+        <h3>Forza Horizon 5</h3>
+        <p>15$</p>
+        <button class="button" onclick="fillGame('Forza Horizon 5')">اطلب الآن</button>
+      </div>
+      <div class="game-card">
+        <img src="https://upload.wikimedia.org/wikipedia/en/8/86/The_Last_of_Us_Part_I_cover.jpg" alt="Battlefield 2042" />
+        <h3>the last of us part 1</h3>
+        <p>10$</p>
+        <button class="button" onclick="fillGame('Battlefield 2042')">اطلب الآن</button>
+      </div>
+      <div class="game-card">
+        <img src="https://www.godisageek.com/wp-content/uploads/forza-horizon-4-1024x576.jpg" alt="Apex Legends" />
+        <h3>forza Horizon 4</h3>
+        <p>10$</p>
+        <button class="button" onclick="fillGame('Apex Legends')">اطلب الآن</button>
+      </div>
+    </div>
+
+    <h2>نموذج الطلب</h2>
+    <form id="orderForm">
+      <label>اسمك</label>
+      <input type="text" name="username" required />
+
+      <label>اللعبة المطلوبة</label>
+      <input type="text" name="game" id="gameField" required />
+
+      <label>طريقة الدفع</label>
+      <select name="payment">
+        <option>PayPal</option>
+        <option>Visa / MasterCard</option>
+        <option>بطاقات Google Play</option>
+        <option>عملات رقمية</option>
+      </select>
+
+      <button type="submit" class="button">إرسال الطلب</button>
+    </form>
+  </div>
+
+  <script>
+    function fillGame(gameName) {
+      document.getElementById('gameField').value = gameName;
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = new FormData(this);
+      fetch("https://discord.com/api/webhooks/1360633094952058900/Eh6ocp89PFVTRTKODgif7yNnjCaXgrkSci5I6_nlOtV3jk49gra_eF5ge15tGhIPFyFs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content: `طلب جديد من المتجر:
+- الاسم: ${data.get("username")}
+- اللعبة: ${data.get("game")}
+- الدفع: ${data.get("payment")}`
+        })
+      }).then(() => {
+        alert("تم إرسال الطلب بنجاح!");
+        document.getElementById("orderForm").reset();
+      }).catch(() => {
+        alert("حدث خطأ، حاول لاحقًا.");
+      });
+    });
+  </script>
+</body>
+</html>
